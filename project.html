@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The project — Genuary 2026</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">GENUARY ’26</a>
+    <a href="gallery.html">gallery</a>
+    <a href="about.html">about me</a>
+    <a href="project.html">the project</a>
+    <a href="zine-small.html">small zine</a>
+    <a href="zine-big.html">big zine</a>
+  </nav>
+
+  <main class="wrap prose">
+    <h1 class="page-title">About the project</h1>
+    <p class="lead">31 generative drawings, a pen-plotter language from 1985, and a non-AI chatbot.</p>
+
+    <h2>The challenge</h2>
+    <p>
+      <strong>Genuary</strong> is a community art event: every day in January you make a generative
+      artwork from a given prompt (“one line”, “wallpaper group”, “recursive grids”…). I committed to
+      a single hard constraint for the whole month — <strong>everything must be pen-plotter art</strong>:
+      lines only, no fills, five fixed inks, output a machine could physically draw.
+    </p>
+
+    <h2>The engine: LPRINT / TRACE</h2>
+    <p>
+      Instead of drawing directly, each sketch composes a string of plotter commands with
+      <code>LPRINT()</code> — <code>"M x,y"</code> (move) and <code>"D x,y"</code> (draw) — exactly the
+      dialect a Canon X-07 micro-computer used to drive a Canon X-710 plotter. <code>TRACE()</code> then
+      parses that string and replays it with p5.js <code>beginShape()/vertex()/endShape()</code>. The
+      library comes from <a href="https://github.com/v3ga" target="_blank" rel="noopener">v3ga</a>'s p5.js
+      re-coding of <strong>Jean-Paul Delahaye</strong>'s 1985 book
+      <em>“Dessins géométriques et artistiques avec votre micro-ordinateur”</em> (Eyrolles).
+    </p>
+
+    <h2>The palettes</h2>
+    <p>Only five two-colour inks are ever used (background → stroke):</p>
+    <ul>
+      <li><strong>NEW_YELLOW</strong> — acid yellow → cobalt blue</li>
+      <li><strong>NEW_BLUE</strong> — cobalt blue → acid yellow</li>
+      <li><strong>RED</strong> — sand → oxblood</li>
+      <li><strong>GREEN</strong> — sea → deep teal</li>
+      <li><strong>YELLOW</strong> — ochre → navy</li>
+    </ul>
+
+    <h2>The site</h2>
+    <p>
+      Hand-built, no framework. A deliberately loud splash page (homage to
+      <a href="https://www.webcurios.co.uk" target="_blank" rel="noopener">webcurios.co.uk</a>), a
+      live gallery where every card runs the real sketch, and a <strong>rule-based, non-AI chatbot</strong>
+      that can describe any day and will happily tell you its favourite (Day 26, recursive grids).
+    </p>
+
+    <h2>The zines</h2>
+    <p>
+      Two print pieces accompany the site: a <strong>small zine</strong> (bio + intro to generative art)
+      and a <strong>big saddle-stitched zine</strong> — one hand-drawn vector image, all thirty-one raster
+      prints of the drawings, an about-me page, this about-the-project page, and a QR back to the live site.
+    </p>
+
+    <div class="qr-wrap">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https://noootzzz.github.io/IIM_GENUARY_RENDU/"
+           alt="QR code to the live site" />
+      <div>
+        <div class="label" style="color:var(--yellow)">Scan → live site</div>
+        <p>Jumps to the live gallery — all 31 sketches running in your browser.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">Genuary 2026 · Nathan Boisleux · d’après Jean-Paul Delahaye (1985)</footer>
+  <script src="js/genuary-data.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

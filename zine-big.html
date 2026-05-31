@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Zine — Genuary 2026 · Nathan Boisleux</title>
+  <link rel="stylesheet" href="css/zine.css" />
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">⎙ Print / Save as PDF</button>
+    <a href="gallery.html">← back to site</a>
+    <span class="hint">40 A5 pages (10 sheets). Print → enable “Booklet/Saddle-stitch”, double-sided, fold &amp; staple on the spine.</span>
+  </div>
+
+  <div class="book" id="book">
+
+    <!-- 1 · COVER -->
+    <section class="page cover">
+      <div class="kicker" style="color:#fff">big zine · saddle-stitched</div>
+      <h1>Genuary<br>2026</h1>
+      <div class="sub">31 dessins géométriques · pen-plotter</div>
+      <div class="by">Nathan Boisleux</div>
+      <span class="pno">1</span>
+    </section>
+
+    <!-- 2 · ABOUT ME -->
+    <section class="page">
+      <div class="kicker">about me</div>
+      <h1>Nathan<br>Boisleux</h1>
+      <p>Student at the <strong>IIM</strong> (Institut de l'Internet et du Multimédia),
+         working at the seam where code, geometry and design meet.</p>
+      <p>For Genuary 2026 I kept one rule all month: <strong>pen-plotter art only</strong> —
+         lines, no fills, five inks, no AI images. Each drawing is built on Jean-Paul
+         Delahaye's 1985 plotter library, recoded in p5.js: a dialogue between 1985 BASIC
+         and 2026 JavaScript.</p>
+      <h2>Contact</h2>
+      <p><small>nootcommercial@gmail.com · github.com/Noootzzz/IIM_GENUARY_RENDU · IIM</small></p>
+      <span class="pno l">2</span>
+    </section>
+
+    <!-- 3 · ABOUT THE PROJECT -->
+    <section class="page">
+      <div class="kicker">the project</div>
+      <h1>The<br>project</h1>
+      <p><strong>Genuary</strong> is a daily generative-art challenge each January, one prompt
+         a day. I answered all 31 in a single style: pen-plotter line art.</p>
+      <h2>How it works</h2>
+      <p>Each sketch composes plotter commands with <strong>LPRINT()</strong> —
+         “M x,y” move, “D x,y” draw — the exact dialect of a Canon X-07 driving a pen
+         plotter. <strong>TRACE()</strong> replays that string in p5.js. Five fixed two-colour
+         inks, lines only, so any piece can go straight to a real plotter.</p>
+      <p><small>Library: v3ga's p5.js re-code of J-P. Delahaye, “Dessins géométriques et
+         artistiques avec votre micro-ordinateur”, Eyrolles 1985.</small></p>
+      <span class="pno">3</span>
+    </section>
+
+    <!-- 4 · VECTOR DRAWN IMAGE (from the first classes) -->
+    <section class="page imgpage">
+      <img src="img/dessin_geometriques_cover_composition_1280w.png"
+           alt="Vector plotter composition from the first classes" />
+      <div class="caption">VECTOR DRAWING · plotter composition · from the first classes · LPRINT/TRACE → SVG paths</div>
+      <span class="pno l" style="color:#F7EB23">4</span>
+    </section>
+
+    <!-- 5–35 · ALL 31 RASTER IMAGES (injected here from the Genuary set) -->
+
+    <!-- QR PAGE -->
+    <section class="page" style="justify-content:center;text-align:center" id="qrpage">
+      <div class="kicker">scan me</div>
+      <h1>See it live</h1>
+      <p>The full gallery runs every sketch in your browser, with a non-AI chatbot
+         that knows all 31 days.</p>
+      <div class="qrbox">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&amp;data=https://noootzzz.github.io/IIM_GENUARY_RENDU/"
+             alt="QR to the live site" />
+        <small>scan → noootzzz.github.io/IIM_GENUARY_RENDU</small>
+      </div>
+      <span class="pno">15</span>
+    </section>
+
+    <!-- 16 · BACK COVER -->
+    <section class="page cover" style="background:#F7EB23;color:#013ABB">
+      <h1 style="color:#013ABB">Merci</h1>
+      <p style="color:#013ABB;text-align:center">Genuary 2026<br>31 dessins géométriques</p>
+      <div class="by" style="color:#013ABB;margin-top:auto">Nathan Boisleux<br>
+        <small style="color:#013ABB">d'après Jean-Paul Delahaye · 1985 · recoded in p5.js</small></div>
+      <span class="pno l" style="color:#013ABB">16</span>
+    </section>
+
+  </div>
+
+  <script src="js/genuary-data.js"></script>
+  <script>
+    const book = document.getElementById("book");
+    const qrpage = document.getElementById("qrpage");
+    const backcover = book.lastElementChild;
+    const pad2 = (n) => String(n).padStart(2, "0");
+
+    // 1 · inject all 31 raster pages (one per day) before the QR page
+    GENUARY.forEach((g) => {
+      const sec = document.createElement("section");
+      sec.className = "page imgpage";
+      sec.innerHTML = `
+        <img src="img/${g.img}" alt="Genuary day ${g.day}: ${g.title}" />
+        <div class="caption">RASTER · DAY ${pad2(g.day)} — ${g.title} · #${g.dessin} · ${g.palette}</div>
+        <span class="pno" style="color:#F7EB23"></span>`;
+      book.insertBefore(sec, qrpage);
+    });
+
+    // 2 · pad with blank leaves before the back cover up to a multiple of 4
+    //     (saddle stitch needs sheets of 4 pages)
+    const pad = (4 - (book.children.length % 4)) % 4;
+    for (let i = 0; i < pad; i++) {
+      const blank = document.createElement("section");
+      blank.className = "page";
+      blank.style.cssText = "justify-content:center;align-items:center";
+      blank.innerHTML = `<div style="opacity:.25;font-size:24mm">·</div><span class="pno"></span>`;
+      book.insertBefore(blank, backcover);
+    }
+
+    // 3 · number every page by its order; even pages number on the left
+    Array.from(book.children).forEach((pg, i) => {
+      let pno = pg.querySelector(".pno");
+      if (!pno) { pno = document.createElement("span"); pno.className = "pno"; pg.appendChild(pno); }
+      pno.textContent = i + 1;
+      pno.classList.toggle("l", (i + 1) % 2 === 0);
+    });
+  </script>
+</body>
+</html>

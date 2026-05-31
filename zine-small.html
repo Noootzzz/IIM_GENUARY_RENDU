@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Small Zine — Nathan Boisleux</title>
+  <link rel="stylesheet" href="css/zine.css" />
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">⎙ Print / Save as PDF</button>
+    <a href="gallery.html">← back to site</a>
+    <span class="hint">4 A5 pages — print double-sided, fold once. (1 sheet of A4)</span>
+  </div>
+
+  <div class="book">
+
+    <!-- PAGE 1 — COVER -->
+    <section class="page cover">
+      <div class="kicker" style="color:#fff">small zine · genuary 2026</div>
+      <h1>Dessins<br>Géométriques</h1>
+      <div class="sub">generative plotter art</div>
+      <div class="by">Nathan Boisleux</div>
+      <span class="pno">1</span>
+    </section>
+
+    <!-- PAGE 2 — BIO -->
+    <section class="page">
+      <div class="kicker">who</div>
+      <h1>About me</h1>
+      <p>I'm <strong>Nathan Boisleux</strong>, a student at the <strong>IIM</strong>
+         (Institut de l'Internet et du Multimédia).</p>
+      <p>I like the seam where code, geometry and design meet — where a handful of
+         mathematical rules turns into an image you didn't fully foresee.</p>
+      <p>For Genuary 2026 I set one rule for the whole month: everything is
+         <strong>pen-plotter art</strong>. Lines only, no AI images, five fixed inks —
+         work a machine could physically draw. I rebuilt it all on
+         Jean-Paul Delahaye's 1985 plotter library, so each piece is a small dialogue
+         between 1985 BASIC and 2026 JavaScript.</p>
+      <span class="pno l">2</span>
+    </section>
+
+    <!-- PAGE 3 — GENERATIVE ART -->
+    <section class="page">
+      <div class="kicker">why</div>
+      <h1>Generative art</h1>
+      <p>Generative art is made by an <strong>autonomous system</strong>: the artist
+         designs a set of rules, then lets the process run. You don't place every line —
+         you place the <em>method</em>.</p>
+      <p>Randomness, recursion, symmetry groups, cellular automata and mathematical
+         curves become the brush. Run the same program twice and you get two images —
+         both stamped by the rules that made them.</p>
+      <p><small>Lineage: Vera Molnár, Frieder Nake &amp; Georg Nees (1960s) → Delahaye's
+         home-computer book (1985) → p5.js, plotters &amp; Genuary today.</small></p>
+      <h2>The five inks</h2>
+      <ul>
+        <li>acid yellow → cobalt blue</li>
+        <li>cobalt blue → acid yellow</li>
+        <li>sand → oxblood · sea → teal · ochre → navy</li>
+      </ul>
+      <span class="pno">3</span>
+    </section>
+
+    <!-- PAGE 4 — CONTACT + GITHUB + QR -->
+    <section class="page contact">
+      <div class="kicker">where</div>
+      <h1>Find me</h1>
+      <dl>
+        <dt>Name</dt><dd>Nathan Boisleux</dd>
+        <dt>Email</dt><dd>nootcommercial@gmail.com</dd>
+        <dt>School</dt><dd>IIM — Internet &amp; Multimédia</dd>
+        <dt>GitHub</dt><dd>github.com/Noootzzz/IIM_GENUARY_RENDU</dd>
+      </dl>
+      <div class="qrbox">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https://github.com/Noootzzz/IIM_GENUARY_RENDU"
+             alt="QR to GitHub" />
+        <small>scan → github.com/Noootzzz/IIM_GENUARY_RENDU</small>
+      </div>
+      <div class="fill"></div>
+      <p style="text-align:center"><small>Genuary 2026 · made by hand with p5.js<br>
+         d'après Jean-Paul Delahaye (1985)</small></p>
+      <span class="pno l">4</span>
+    </section>
+
+  </div>
+</body>
+</html>
